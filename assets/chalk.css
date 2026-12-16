@@ -1,0 +1,203 @@
+/* GRC theme: white background, chalk-style handwriting, GRC red.
+   Loaded after the Tailwind CDN on every page; it re-skins the Tailwind classes the pages already use,
+   so markup stays as it was. "html body" prefix outranks Tailwind's runtime-injected styles. */
+@import url("https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Kalam:wght@400;700&display=swap");
+
+:root {
+  --board: #ffffff;
+  --board-deep: #ffffff;
+  --panel: #ffffff;
+  --panel-hi: #f3f3f0;
+  --chalk: #1f2a24;
+  --chalk-dim: #5a635d;
+  --chalk-line: rgba(31, 42, 36, .25);
+  --grc: #b3121f;
+  --grc-hi: #d01e2c;
+  --red-chalk: #b3121f;
+  --yellow-chalk: #b3121f;
+  --wood: #7a5232;
+  --wood-hi: #9a6a42;
+  --hand: "Kalam", "Comic Sans MS", cursive;
+  --text: "Atkinson Hyperlegible", system-ui, sans-serif;
+}
+
+/* ---------- The board ---------- */
+html body {
+  font-family: var(--text);
+  color: var(--chalk);
+  background-color: var(--board) !important; /* beats the old dark-mode navy (.dark .dark:bg-[#0F172A]) */
+}
+
+html body h1, html body h2, html body h3,
+html body .logo, html body .text-3xl, html body .text-4xl, html body .text-5xl,
+html body .text-6xl, html body .text-7xl, html body .text-8xl, html body .text-9xl {
+  font-family: var(--hand);
+  font-weight: 700;
+  letter-spacing: .01em;
+}
+html body h1 { line-height: 1.1; }
+
+/* ---------- Surfaces: every light surface becomes a board panel ---------- */
+html body .bg-white, html body .bg-gray-50, html body .bg-gray-100,
+html body .bg-stone-100, html body .bg-slate-100 { background-color: var(--panel); }
+html body .bg-gray-200, html body .bg-gray-300 { background-color: var(--panel); }
+html body .bg-gray-800, html body .bg-gray-900, html body .bg-black,
+html body [class*="bg-[#0F172A]"], html body [class*="bg-[#1E293B]"] { background-color: #fff; }
+html body .bg-gradient-to-r.from-black,
+html body .from-black { --tw-gradient-from: var(--board-deep) var(--tw-gradient-from-position); --tw-gradient-to: transparent var(--tw-gradient-to-position); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+html body .via-gray-800 { --tw-gradient-stops: var(--tw-gradient-from), var(--board) var(--tw-gradient-via-position), var(--tw-gradient-to); }
+html body .to-black, html body .to-gray-900 { --tw-gradient-to: var(--board-deep) var(--tw-gradient-to-position); }
+
+/* Cards and boxes get a chalk-drawn outline instead of a drop shadow */
+html body .rounded-lg.bg-white, html body .rounded-xl.bg-white, html body .rounded-md.bg-white,
+html body .shadow.bg-white, html body .shadow-md.bg-white, html body .shadow-lg.bg-white,
+html body .bg-gray-300.rounded-lg, html body .bg-gray-300.rounded-md, html body .bg-gray-200.rounded-lg {
+  border: 2px dashed var(--chalk-line);
+  box-shadow: none;
+}
+
+/* ---------- Chalk text ---------- */
+html body .text-black, html body .text-gray-900, html body .text-gray-800,
+html body .text-gray-700, html body .text-white, html body .text-stone-100 { color: var(--chalk); }
+html body .text-gray-600, html body .text-gray-500, html body .text-gray-400,
+html body .text-gray-300 { color: var(--chalk-dim); }
+html body .text-red-400, html body .text-red-500, html body .text-red-600,
+html body .text-red-700, html body .text-red-800, html body .text-pink-600 { color: var(--red-chalk); }
+html body .text-blue-400, html body .text-blue-500, html body .text-blue-600,
+html body .text-blue-700, html body .text-blue-800, html body .text-indigo-500 { color: var(--yellow-chalk); }
+html body .text-green-700, html body .text-green-800 { color: #2f7a45; }
+
+html body .hover\:text-gray-900:hover { color: #000; }
+html body .hover\:text-white:hover { color: #fff; }
+html body .hover\:text-blue-500:hover, html body .hover\:text-red-300:hover,
+html body .hover\:text-red-400:hover, html body .hover\:text-blue-400:hover { color: var(--yellow-chalk); }
+html body .hover\:bg-gray-200:hover, html body .hover\:bg-gray-300:hover,
+html body .hover\:bg-gray-400:hover, html body .hover\:bg-orange-100:hover { background-color: var(--panel-hi); color: var(--chalk); }
+
+/* ---------- GRC red ---------- */
+html body .bg-red-400, html body .bg-red-500, html body .bg-red-900 { background-color: var(--grc); }
+html body .hover\:bg-red-400:hover, html body .hover\:bg-red-500:hover,
+html body .hover\:bg-red-600:hover, html body .hover\:bg-red-700:hover { background-color: var(--grc-hi); }
+html body .border-red-400 { border-color: var(--red-chalk); }
+
+/* Blue/indigo/purple accents become yellow chalk */
+html body .bg-blue-500, html body .bg-indigo-500 { background-color: var(--yellow-chalk); color: #fff; }
+html body .hover\:bg-blue-500:hover, html body .hover\:bg-blue-600:hover,
+html body .hover\:bg-blue-700:hover { background-color: var(--grc-hi); color: #fff; }
+html body .border-blue-500, html body .border-indigo-500 { border-color: var(--yellow-chalk); }
+html body .ring-indigo-500, html body .ring-red-300 { --tw-ring-color: var(--yellow-chalk); }
+html body .from-indigo-500, html body .from-cyan-500 { --tw-gradient-from: var(--grc) var(--tw-gradient-from-position); --tw-gradient-stops: var(--tw-gradient-from), var(--grc-hi); }
+
+/* Status chips keep meaning, softened for the dark board */
+html body .bg-red-100, html body .bg-red-200 { background-color: rgba(179,18,31,.08); color: var(--red-chalk); }
+html body .bg-green-100, html body .bg-green-200 { background-color: rgba(47,122,69,.1); color: #2f7a45; }
+html body .bg-blue-100, html body .bg-blue-200 { background-color: rgba(179,18,31,.08); color: var(--yellow-chalk); }
+html body .bg-green-500 { background-color: #3f8f55; }
+
+html body .border-gray-300, html body .border-gray-200, html body .border-white { border-color: var(--chalk-line); }
+
+/* ---------- The chalk tray: wooden ledge under every top bar ---------- */
+html body nav:first-of-type, html body > .fixed.w-full.z-30 {
+  border-bottom: 8px solid var(--wood);
+  box-shadow: inset 0 -2px 0 var(--wood-hi), 0 4px 0 rgba(0,0,0,.25);
+}
+html body nav img[src*="logo"], html body .fixed.z-30 img[src*="logo"] {
+  background: #fff;
+  border-radius: 6px;
+  padding: 2px 6px;
+}
+
+/* ---------- Footer ---------- */
+html body footer {
+  background-color: var(--board-deep);
+  border-top: 8px solid var(--wood);
+  color: var(--chalk-dim);
+  font-family: var(--hand);
+  font-size: 1.05rem;
+}
+
+/* ---------- Forms ---------- */
+html body input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]),
+html body select, html body textarea {
+  background-color: var(--board-deep);
+  color: var(--chalk);
+  border: 2px solid var(--chalk-line);
+  border-radius: 6px;
+}
+html body input::placeholder, html body textarea::placeholder { color: var(--chalk-dim); opacity: .7; }
+html body option { background: var(--board-deep); color: var(--chalk); }
+
+/* Visible focus for keyboard users */
+html body :focus-visible {
+  outline: 3px solid var(--yellow-chalk);
+  outline-offset: 2px;
+}
+
+/* ---------- Tables (incl. DataTables) ---------- */
+html body table { color: var(--chalk); }
+html body thead, html body thead tr, html body table thead th {
+  background-color: var(--board-deep);
+  color: var(--chalk);
+  font-family: var(--hand);
+}
+html body tbody tr { border-color: var(--chalk-line); }
+html body table.dataTable tbody tr { background-color: transparent; }
+html body table.dataTable.stripe tbody tr.odd, html body table.dataTable.display tbody tr.odd { background-color: rgba(0,0,0,.025); }
+html body .dataTables_wrapper .dataTables_filter, html body .dataTables_wrapper .dataTables_length,
+html body .dataTables_wrapper .dataTables_info, html body .dataTables_wrapper .dataTables_paginate { color: var(--chalk-dim); }
+html body .dataTables_wrapper .dataTables_paginate .paginate_button { color: var(--chalk) !important; }
+
+/* ---------- SweetAlert pop-ups ---------- */
+html body .swal2-popup {
+  background: var(--board);
+  color: var(--chalk);
+  border: 6px solid var(--wood);
+  font-family: var(--text);
+}
+html body .swal2-title { color: var(--chalk); font-family: var(--hand); }
+html body .swal2-html-container { color: var(--chalk-dim); }
+html body .swal2-styled.swal2-confirm { background-color: var(--grc); }
+
+/* ---------- Queue numbers on the TV displays read like chalk ---------- */
+html body .text-6xl, html body .text-7xl, html body .text-8xl, html body .text-9xl {
+  color: var(--yellow-chalk);
+  text-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html body *, html body *::before, html body *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+/* Page-sized red fills give way to the board; red stays for buttons and accents */
+html body.bg-red-800, html body > div.bg-red-400,
+html body .w-screen.h-screen.bg-red-500 { background-color: transparent; }
+
+/* Round pictures (department logos, avatars) sit on a chalk-white plate so dark logos stay visible */
+html body img.rounded-full { background-color: #fff; padding: 8px; }
+
+/* White text stays white where it sits on a coloured fill (red buttons, stat cards, badges) */
+html body :is(.bg-red-400,.bg-red-500,.bg-red-600,.bg-red-700,.bg-red-800,.bg-red-900).text-white,
+html body :is(.bg-red-400,.bg-red-500,.bg-red-600,.bg-red-700,.bg-red-800,.bg-red-900) .text-white,
+html body .bg-blue-500, html body .bg-indigo-500, html body .bg-green-500,
+html body button.text-white, html body a.text-white[class*="bg-"] { color: #fff; }
+html body :is(.bg-red-400,.bg-red-500,.bg-red-600,.bg-red-700,.bg-red-800,.bg-red-900) { color: #fff; }
+
+/* Cards on white keep a soft chalk-line edge so they still read as separate boxes */
+html body .bg-white.rounded-lg, html body .bg-white.rounded-xl, html body .bg-white.rounded-md,
+html body .bg-white.shadow, html body .bg-white.shadow-md, html body .bg-white.shadow-lg { border: 2px dashed var(--chalk-line); box-shadow: none; }
+
+/* The old dark: classes switch on with the OS dark setting; the page is always white now */
+html body .dark\:text-white, html body .dark\:text-gray-200, html body .dark\:text-gray-300 { color: var(--chalk); }
+html body [class*="dark:bg-"] { background-color: var(--panel); }
+html body [class*="dark:border-"] { border-color: var(--chalk-line); }
+html body .bg-gray-200.rounded-lg, html body .bg-gray-300.rounded-lg, html body .bg-gray-300.rounded-md { border: 2px dashed var(--chalk-line); }
+
+/* Page wrappers that were red are transparent now (see above), so their text goes back to ink */
+html body :is(body > div.bg-red-400, .w-screen.h-screen.bg-red-500),
+html body :is(body > div.bg-red-400, .w-screen.h-screen.bg-red-500) .text-white { color: var(--chalk); }
+html body :is(body > div.bg-red-400, .w-screen.h-screen.bg-red-500) .hover\:text-white:hover { color: #fff; }
+html body :is(body > div.bg-red-400, .w-screen.h-screen.bg-red-500) :is(.bg-red-400,.bg-red-500,.bg-red-600,.bg-red-700,.bg-red-800,.bg-red-900,.bg-blue-500,.bg-green-500).text-white { color: #fff; }

@@ -1,0 +1,13 @@
+# Run: docker compose up -d   then open http://localhost:8080/GRC/
+services:
+  web:
+    image: php:8.2-apache
+    command: sh -c "docker-php-ext-install mysqli >/dev/null && apache2-foreground"
+    ports: ["8080:80"]
+    environment: { DB_HOST: db }
+    volumes: [".:/var/www/html/GRC"]
+    depends_on: [db]
+  db:
+    image: mariadb:10.11
+    environment: { MARIADB_ALLOW_EMPTY_ROOT_PASSWORD: "1", MARIADB_DATABASE: grc }
+    volumes: ["./database/grc.sql:/docker-entrypoint-initdb.d/grc.sql:ro"]
